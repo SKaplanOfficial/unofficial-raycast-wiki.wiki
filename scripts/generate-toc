@@ -10,6 +10,7 @@ __author__ = 'Stephen Kaplan'
 __email__ = 'skaplanofficial@gmail.com'
 
 import os
+import re
 import sys
 
 home_template = '''## Unofficial Raycast Wiki
@@ -20,33 +21,55 @@ The purpose of this repository is to extend Raycast's [existing documentation](h
 
 '''
 
+
+
+def clean_url(url):
+    """
+    Removes invalid characters from a URL string.
+    """
+    # Define a regular expression pattern to match invalid characters
+    pattern = r'[^a-zA-Z0-9\-_.]'
+    
+    # Use the `re.sub()` function to replace the invalid characters with an empty string
+    cleaned_url = re.sub(pattern, '', url.replace(' ', '-'))
+    
+    return cleaned_url.lower()
+
 def generate_toc():
   toc = []
   for root, dirs, files in os.walk('.'):
     for file in files:
       if file.endswith('.md') and file != 'Home.md':
         path = os.path.join(root, file)
+        toc.append([f'* [{file[:-3]}]', f'{path}'])
         with open(path, 'r') as f:
           # Get all headers
           for line in f:
+            url = f'https://github.com/skaplanofficial/unofficial-raycast-wiki/wiki/{file[:-3]}#'
             if line.startswith('# '):
               title = line[2:].strip()
-              toc.append([f'* [{title}]', path])
+              url = url + clean_url(title)
+              toc.append([f'* [{title}]', url])
             elif line.startswith('## '):
               title = line[3:].strip()
-              toc.append([f'* [{title}]', path])
+              url = url + clean_url(title)
+              toc.append([('  ' * 1) + f'* [{title}]', url])
             elif line.startswith('### '):
               title = line[4:].strip()
-              toc.append([('  ' * 1) + f'* [{title}]', path])
+              url = url + clean_url(title)
+              toc.append([('  ' * 2) + f'* [{title}]', url])
             elif line.startswith('#### '):
               title = line[5:].strip()
-              toc.append([('  ' * 2) + f'* [{title}]', path])
+              url = url + clean_url(title)
+              toc.append([('  ' * 3) + f'* [{title}]', url])
             elif line.startswith('##### '):
               title = line[6:].strip()
-              toc.append([('  ' * 3) + f'* [{title}]', path])
+              url = url + clean_url(title)
+              toc.append([('  ' * 4) + f'* [{title}]', url])
             elif line.startswith('###### '):
               title = line[7:].strip()
-              toc.append([('  ' * 4) + f'* [{title}]', path])
+              url = url + clean_url(title)
+              toc.append([('  ' * 5) + f'* [{title}]', url])
   return toc
 
 def write_toc(toc):
@@ -59,3 +82,4 @@ def write_toc(toc):
 if __name__ == '__main__':
   toc = generate_toc()
   write_toc(toc)
+  

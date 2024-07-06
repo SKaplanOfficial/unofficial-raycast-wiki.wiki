@@ -1,7 +1,10 @@
-## Blogs Covering Raycast
+## Social Media / Communities
 
-- [Official Raycast Blog](https://www.raycast.com/blog) - by members of the Raycast team
-- [CSSWolf](https://csswolf.com/tag/raycast/) - by Gauri Shanker
+- [Official Raycast Slack](https://www.raycast.com/community)
+- [@raycastapp on X/Twitter](https://x.com/raycastapp)
+- [Raycast on Dribble](https://dribbble.com/raycastapp/collections)
+- [Unofficial Raycast Discord](https://discord.gg/3V6uM6TnC2)
+- [r/raycastapp](https://www.reddit.com/r/raycastapp/) - Unofficial Raycast subreddit
 
 ## Extensions
 
@@ -33,3 +36,13 @@
 - [raycast-hooks](https://www.npmjs.com/package/raycast-hooks) [[GitHub](https://github.com/gsgd/raycast-hooks)] - Set of hooks for use with the Raycast API
 - [raycast-toolkit](https://www.npmjs.com/package/raycast-toolkit) [[GitHub](https://github.com/FezVrasta/raycast-toolkit)] - Additional hooks and components useful to perform more advanced operations
 - [placeholders-toolkit](https://www.npmjs.com/package/placeholders-toolkit) [[GitHub](https://github.com/SKaplanOfficial/Placeholders-Toolkit)] - A placeholders system for supplying dynamic content to Raycast extensions
+
+## Script Commands
+
+- [Official Script Commands Repository](https://github.com/raycast/script-commands/tree/master/commands#raycast-script-commands)
+- [Script Commands Store Extension](https://www.raycast.com/tholanda/script-commands) by [Thiago Holanda](https://www.raycast.com/tholanda)
+
+## Blogs Covering Raycast
+
+- [Official Raycast Blog](https://www.raycast.com/blog) - by members of the Raycast team
+- [CSSWolf](https://csswolf.com/tag/raycast/) - by Gauri Shanker
