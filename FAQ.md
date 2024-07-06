@@ -16,6 +16,16 @@ For feedback related to the Raycast API, developer tools, or documentation, subm
 
 ### Extension Development FAQ
 
+#### Q: How do I store data for my extension?
+
+There are several ways, each with pros and cons depending on your use case:
+
+- [Raycast's Cache API](https://developers.raycast.com/api-reference/cache) - For small amounts of data (<10MB) or cases where losing least recently accessed data is acceptable (Unencrypted)
+- [Raycast's LocalStorage API](https://developers.raycast.com/api-reference/storage) - For small-medium amounts of data (<100MB), data that requires built-in encryption
+- [Node.js's file read/write APIs](https://nodejs.org/en/learn/manipulating-files/writing-files-with-nodejs) - For large amounts of data, data you want to control the storage format of, or data for which you wish to implement a custom encryption strategy
+
+If manually writing files to the disk, you can store them the extensions support directory accessed via [environment.supportPath](https://developers.raycast.com/api-reference/environment#environment). Alternatively, if needed, you can read/write files in directories that users grant Raycast permission to access.
+
 ## QuickLinks FAQ
 
 ## Script Commands FAQ
