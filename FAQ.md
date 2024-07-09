@@ -16,6 +16,16 @@ For feedback related to the Raycast API, developer tools, or documentation, subm
 
 ### Extension Development FAQ
 
+#### Q: How do I get data from an application into Raycast?
+
+It depends on the application and the data you want to access. Here are a few common methods:
+
+**For applications that support scripting with AppleScript**: You can use the [runAppleScript](https://developers.raycast.com/utilities/functions/runapplescript) function provided by [@raycast/utils](https://www.npmjs.com/package/@raycast/utils) to run AppleScript code and get the result. The data available via AppleScript varies significantly by application.
+
+**For applications that store data locally**: You can read the data directly from the application's data files. This may require reverse-engineering the file format or using a library that can read the file format. Be sure to respect the application's terms of service when accessing data this way, and make sure you have the user's permission to access the data.
+
+**For applications that provide an API**: You can use the [useFetch](https://developers.raycast.com/utilities/react-hooks/usefetch) hook provided by [@raycast/utils](https://www.npmjs.com/package/@raycast/utils) to make HTTP requests to the application's API. You may need to authenticate with the API using an API key.
+
 #### Q: How do I store data for my extension?
 
 There are several ways, each with pros and cons depending on your use case:
